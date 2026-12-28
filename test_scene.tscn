@@ -1,0 +1,125 @@
+[gd_scene format=4 uid="uid://dvq5n6oyfuedh"]
+
+[ext_resource type="Script" uid="uid://c7cbgkuwayjr6" path="res://addons/TileMapDual/TileMapDual.gd" id="1_uhqqe"]
+[ext_resource type="Shader" uid="uid://dk1idmcrnkc1n" path="res://water.gdshader" id="3_coq8p"]
+[ext_resource type="TileSet" uid="uid://4glmgwi2cc2l" path="res://24x24.tres" id="3_sasra"]
+[ext_resource type="Texture2D" uid="uid://dchovi0o8k6mi" path="res://tileset_template_24x24.png" id="4_2nij2"]
+[ext_resource type="Shader" uid="uid://dc6r6r0v48d5a" path="res://foam.gdshader" id="4_7cbxl"]
+[ext_resource type="Texture2D" uid="uid://dhdanqvd5b5lk" path="res://tileset_template_24x24_waves.png" id="5_2nij2"]
+
+[sub_resource type="Gradient" id="Gradient_sasra"]
+colors = PackedColorArray(0.14117648, 0.62352943, 0.87058824, 1, 0.044219248, 0.39481193, 0.5643675, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7cbxl"]
+gradient = SubResource("Gradient_sasra")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sasra"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_coq8p"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_sasra")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ia1lp"]
+shader = ExtResource("3_coq8p")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_coq8p")
+shader_parameter/color_ramp = SubResource("GradientTexture1D_7cbxl")
+shader_parameter/color_amount = 5
+shader_parameter/wave_speed = 0.3
+shader_parameter/frequency_x = 4.0
+shader_parameter/frequency_y = 4.0
+shader_parameter/amplitude_x = 0.02
+shader_parameter/amplitude_y = 0.02
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_buypi"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7cbxl"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_buypi")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7cbxl"]
+shader = ExtResource("4_7cbxl")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_7cbxl")
+shader_parameter/foam_color = Color(1, 1, 1, 0.39215687)
+shader_parameter/wave_count = 0.7
+shader_parameter/wave_speed = 0.3
+shader_parameter/line_width = 0.28800001368
+shader_parameter/wobble = 2.0
+shader_parameter/gaps = 0.0
+shader_parameter/fade = 0.61000002827648
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8pr8v"]
+texture = ExtResource("4_2nij2")
+texture_region_size = Vector2i(24, 24)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_buypi"]
+texture = ExtResource("5_2nij2")
+texture_region_size = Vector2i(24, 24)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_sasra"]
+tile_size = Vector2i(24, 24)
+sources/0 = SubResource("TileSetAtlasSource_8pr8v")
+sources/4 = SubResource("TileSetAtlasSource_buypi")
+
+[node name="TestScene" type="Node2D" unique_id=566745796]
+position = Vector2(1307, 565)
+
+[node name="Water" type="TileMapLayer" parent="." unique_id=1627653437]
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_ia1lp")
+position = Vector2(-50, -7)
+tile_map_data = PackedByteArray("AADM/+n/AAAAAAMAAADN/+n/AAAAAAMAAADO/+n/AAAAAAMAAADP/+n/AAAAAAMAAADQ/+n/AAAAAAMAAADR/+n/AAAAAAMAAADS/+n/AAAAAAMAAADT/+n/AAAAAAMAAADU/+n/AAAAAAMAAADV/+n/AAAAAAMAAADW/+n/AAAAAAMAAADX/+n/AAAAAAMAAADY/+n/AAAAAAMAAADY/+r/AAAAAAMAAADY/+v/AAAAAAMAAADY/+z/AAAAAAMAAADY/+3/AAAAAAMAAADY/+//AAAAAAMAAADX/+//AAAAAAMAAADW/+//AAAAAAMAAADV/+//AAAAAAMAAADU/+//AAAAAAMAAADT/+//AAAAAAMAAADS/+//AAAAAAMAAADR/+//AAAAAAMAAADQ/+//AAAAAAMAAADP/+//AAAAAAMAAADO/+//AAAAAAMAAADN/+//AAAAAAMAAADM/+//AAAAAAMAAADM/+7/AAAAAAMAAADM/+3/AAAAAAMAAADM/+z/AAAAAAMAAADM/+v/AAAAAAMAAADM/+r/AAAAAAMAAADN/+v/AAAAAAMAAADO/+v/AAAAAAMAAADN/+z/AAAAAAMAAADN/+3/AAAAAAMAAADO/+3/AAAAAAMAAADP/+7/AAAAAAMAAADQ/+7/AAAAAAMAAADR/+7/AAAAAAMAAADS/+7/AAAAAAMAAADT/+7/AAAAAAMAAADU/+7/AAAAAAMAAADV/+7/AAAAAAMAAADW/+7/AAAAAAMAAADX/+7/AAAAAAMAAADX/+3/AAAAAAMAAADX/+z/AAAAAAMAAADX/+v/AAAAAAMAAADX/+r/AAAAAAMAAADW/+r/AAAAAAMAAADV/+r/AAAAAAMAAADU/+r/AAAAAAMAAADT/+r/AAAAAAMAAADS/+r/AAAAAAMAAADR/+r/AAAAAAMAAADQ/+r/AAAAAAMAAADP/+r/AAAAAAMAAADP/+v/AAAAAAMAAADP/+z/AAAAAAMAAADP/+3/AAAAAAMAAADS/+z/AAAAAAMAAADT/+z/AAAAAAMAAADR/+z/AAAAAAMAAADK/+j/AAAAAAMAAADL/+j/AAAAAAMAAADM/+j/AAAAAAMAAADN/+j/AAAAAAMAAADO/+j/AAAAAAMAAADP/+f/AAAAAAMAAADQ/+f/AAAAAAMAAADR/+f/AAAAAAMAAADS/+f/AAAAAAMAAADT/+f/AAAAAAMAAADO/+f/AAAAAAMAAADN/+f/AAAAAAMAAADM/+f/AAAAAAMAAADL/+f/AAAAAAMAAADK/+n/AAAAAAMAAADK/+r/AAAAAAMAAADK/+v/AAAAAAMAAADK/+z/AAAAAAMAAADK/+3/AAAAAAMAAADL/+3/AAAAAAMAAADL/+7/AAAAAAMAAADL/+//AAAAAAMAAADO//D/AAAAAAMAAADP//D/AAAAAAMAAADQ//D/AAAAAAMAAADR//D/AAAAAAMAAADS//D/AAAAAAMAAADT//D/AAAAAAMAAADU//D/AAAAAAMAAADV//D/AAAAAAMAAADW//D/AAAAAAMAAADY/+7/AAAAAAMAAADZ/+7/AAAAAAMAAADa/+7/AAAAAAMAAADa/+3/AAAAAAMAAADJ/+3/AAAAAAMAAADK/+7/AAAAAAMAAADK/+//AAAAAAMAAADL//D/AAAAAAMAAADM//D/AAAAAAMAAADN//D/AAAAAAMAAADZ/+3/AAAAAAMAAADa/+z/AAAAAAMAAADb/+z/AAAAAAMAAADb/+v/AAAAAAMAAADc/+r/AAAAAAMAAADc/+n/AAAAAAMAAADc/+j/AAAAAAMAAADb/+j/AAAAAAMAAADb/+n/AAAAAAMAAADb/+r/AAAAAAMAAADa/+r/AAAAAAMAAADa/+v/AAAAAAMAAADZ/+z/AAAAAAMAAADa/+n/AAAAAAMAAADa/+j/AAAAAAMAAADZ/+v/AAAAAAMAAADb/+f/AAAAAAMAAADb/+b/AAAAAAMAAADa/+f/AAAAAAMAAADZ/+f/AAAAAAMAAADZ/+j/AAAAAAMAAADY/+j/AAAAAAMAAADX/+j/AAAAAAMAAADY/+f/AAAAAAMAAADZ/+b/AAAAAAMAAADX/+f/AAAAAAMAAADW/+j/AAAAAAMAAADV/+j/AAAAAAMAAADW/+f/AAAAAAMAAADV/+f/AAAAAAMAAADU/+f/AAAAAAMAAADQ/+j/AAAAAAMAAADP/+j/AAAAAAMAAADR/+j/AAAAAAMAAADW/+b/AAAAAAMAAADV/+b/AAAAAAMAAADU/+b/AAAAAAMAAADT/+b/AAAAAAMAAADS/+b/AAAAAAMAAADR/+b/AAAAAAMAAADQ/+b/AAAAAAMAAADM/+b/AAAAAAMAAADN/+b/AAAAAAMAAADO/+b/AAAAAAMAAADP/+X/AAAAAAMAAADQ/+X/AAAAAAMAAADR/+X/AAAAAAMAAADS/+X/AAAAAAMAAADT/+X/AAAAAAMAAADP/+b/AAAAAAMAAADL/+b/AAAAAAMAAADK/+b/AAAAAAMAAADJ/+b/AAAAAAMAAADI/+b/AAAAAAMAAADL/+v/AAAAAAMAAADN/+r/AAAAAAMAAADO/+r/AAAAAAMAAADL/+n/AAAAAAMAAADJ/+n/AAAAAAMAAADI/+n/AAAAAAMAAADJ/+j/AAAAAAMAAADH/+n/AAAAAAMAAADH/+r/AAAAAAMAAADG/+r/AAAAAAMAAADI/+r/AAAAAAMAAADJ/+r/AAAAAAMAAADI/+j/AAAAAAMAAADH/+j/AAAAAAMAAADL/+r/AAAAAAMAAADJ/+v/AAAAAAMAAADI/+v/AAAAAAMAAADH/+v/AAAAAAMAAADH/+z/AAAAAAMAAADG/+z/AAAAAAMAAADI/+z/AAAAAAMAAADL/+z/AAAAAAMAAADJ/+7/AAAAAAMAAADN/+7/AAAAAAMAAADO/+7/AAAAAAMAAADK//D/AAAAAAMAAADJ//D/AAAAAAMAAADI//D/AAAAAAMAAADI//H/AAAAAAMAAADJ//H/AAAAAAMAAADK//H/AAAAAAMAAADL//H/AAAAAAMAAADM//H/AAAAAAMAAADN//H/AAAAAAMAAADO//H/AAAAAAMAAADP//H/AAAAAAMAAADQ//H/AAAAAAMAAADR//H/AAAAAAMAAADS//H/AAAAAAMAAADP//L/AAAAAAMAAADQ//L/AAAAAAMAAADR//L/AAAAAAMAAADS//L/AAAAAAMAAADT//L/AAAAAAMAAADU//H/AAAAAAMAAADV//H/AAAAAAMAAADW//H/AAAAAAMAAADX//H/AAAAAAMAAADX//D/AAAAAAMAAADY//D/AAAAAAMAAADZ//D/AAAAAAMAAADa/+//AAAAAAMAAADb/+//AAAAAAMAAADc/+//AAAAAAMAAADc/+7/AAAAAAMAAADb/+7/AAAAAAMAAADc/+z/AAAAAAMAAADc/+v/AAAAAAMAAADd/+v/AAAAAAMAAADd/+r/AAAAAAMAAADZ/+r/AAAAAAMAAADd/+j/AAAAAAMAAADe/+f/AAAAAAMAAADd/+f/AAAAAAMAAADc/+f/AAAAAAMAAADY/+b/AAAAAAMAAADX/+b/AAAAAAMAAADZ/+X/AAAAAAMAAADY/+X/AAAAAAMAAADX/+X/AAAAAAMAAADW/+X/AAAAAAMAAADV/+X/AAAAAAMAAADU/+X/AAAAAAMAAADV/+T/AAAAAAMAAADW/+T/AAAAAAMAAADX/+T/AAAAAAMAAAA=")
+tile_set = ExtResource("3_sasra")
+script = ExtResource("1_uhqqe")
+metadata/_custom_type_script = "uid://c7cbgkuwayjr6"
+
+[node name="Foam" type="TileMapLayer" parent="." unique_id=328214748]
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_7cbxl")
+position = Vector2(321, 124)
+tile_map_data = PackedByteArray("AADA/+b/BAACAAEAAADA/+f/BAACAAEAAADA/+j/BAACAAEAAADE/+X/BAACAAEAAADF/+X/BAACAAEAAADF/+b/BAACAAEAAADF/+f/BAACAAEAAADF/+j/BAACAAEAAADG/+X/BAACAAEAAADG/+b/BAACAAEAAADG/+f/BAACAAEAAADG/+j/BAACAAEAAADH/+X/BAACAAEAAADH/+j/BAACAAEAAADE/+j/BAACAAEAAADD/+j/BAACAAEAAADC/+j/BAACAAEAAADB/+j/BAACAAEAAADC/+b/BAACAAEAAADB/+b/BAACAAEAAADB/+f/BAACAAEAAADB/+n/BAACAAEAAAC//+f/BAACAAEAAAC+/+f/BAACAAEAAAC+/+b/BAACAAEAAAC9/+b/BAACAAEAAAC9/+f/BAACAAEAAADJ/+T/BAACAAEAAADK/+T/BAACAAEAAADK/+P/BAACAAEAAADL/+P/BAACAAEAAADE/+b/BAACAAEAAADE/+T/BAACAAEAAADB/+L/BAACAAEAAADA/+L/BAACAAEAAAC8/+b/BAACAAEAAADE/+n/BAACAAEAAADD/+n/BAACAAEAAADC/+n/BAACAAEAAADJ/+X/BAACAAEAAADI/+X/BAACAAEAAADI/+b/BAACAAEAAADH/+b/BAACAAEAAADH/+f/BAACAAEAAADA/+X/BAACAAEAAADB/+T/BAACAAEAAADB/+P/BAACAAEAAADC/+P/BAACAAEAAADD/+T/BAACAAEAAAA=")
+tile_set = SubResource("TileSet_sasra")
+script = ExtResource("1_uhqqe")
+metadata/_custom_type_script = "uid://c7cbgkuwayjr6"
+
+[node name="Land" type="TileMapLayer" parent="." unique_id=1770224019]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(9, 4)
+tile_map_data = PackedByteArray("AADS/+z/BAACAAEAAADO/+z/BAACAAEAAADN/+z/BAACAAEAAADN/+v/BAACAAEAAADN/+r/BAACAAEAAADO/+r/BAACAAEAAADP/+r/BAACAAEAAADQ/+r/BAACAAEAAADR/+r/BAACAAEAAADS/+r/BAACAAEAAADT/+r/BAACAAEAAADT/+v/BAACAAEAAADT/+z/BAACAAEAAADT/+3/BAACAAEAAADS/+3/BAACAAEAAADR/+3/BAACAAEAAADQ/+3/BAACAAEAAADP/+3/BAACAAEAAADO/+3/BAACAAEAAADN/+3/BAACAAEAAADO/+v/BAACAAEAAADP/+v/AAACAAEAAADS/+v/AAACAAEAAADU/+r/BAACAAEAAADU/+v/BAACAAEAAADU/+z/BAACAAEAAADU/+3/BAACAAEAAADQ/+v/AAACAAEAAADP/+z/AAACAAEAAADQ/+z/AAACAAEAAADR/+z/AAACAAEAAADR/+v/AAACAAEAAADM/+z/BAACAAEAAADL/+z/BAACAAEAAADL/+v/BAACAAEAAADK/+v/BAACAAEAAADJ/+v/BAACAAEAAADK/+z/BAACAAEAAADQ/+n/BAACAAEAAADR/+n/BAACAAEAAADP/+j/BAACAAEAAADO/+j/BAACAAEAAADO/+f/BAACAAEAAADN/+f/BAACAAEAAADV/+r/BAACAAEAAADV/+v/BAACAAEAAADW/+r/BAACAAEAAADW/+n/BAACAAEAAADX/+n/BAACAAEAAADX/+j/BAACAAEAAADY/+j/BAACAAEAAADR/+7/BAACAAEAAADQ/+7/BAACAAEAAADP/+7/BAACAAEAAADO/+7/BAACAAEAAADP/+n/BAACAAEAAADO/+n/BAACAAEAAAA=")
+tile_set = ExtResource("3_sasra")
+script = ExtResource("1_uhqqe")
+metadata/_custom_type_script = "uid://c7cbgkuwayjr6"

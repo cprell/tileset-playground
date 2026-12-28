@@ -1,0 +1,48 @@
+[gd_resource type="TileSet" format=3 uid="uid://4glmgwi2cc2l"]
+
+[ext_resource type="Texture2D" uid="uid://dchovi0o8k6mi" path="res://tileset_template_24x24.png" id="1_o3gj7"]
+[ext_resource type="Texture2D" uid="uid://de47c0dn77qyn" path="res://tileset_template_24x24_transparent.png" id="2_4xlgk"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_syiun"]
+texture = ExtResource("1_o3gj7")
+texture_region_size = Vector2i(24, 24)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_coq8p"]
+texture = ExtResource("2_4xlgk")
+texture_region_size = Vector2i(24, 24)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[resource]
+tile_size = Vector2i(24, 24)
+sources/0 = SubResource("TileSetAtlasSource_syiun")
+sources/4 = SubResource("TileSetAtlasSource_coq8p")

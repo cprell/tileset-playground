@@ -1,0 +1,67 @@
+[gd_resource type="TileSet" format=3 uid="uid://dehngcxex8tg8"]
+
+[ext_resource type="Texture2D" uid="uid://67k46teaxndn" path="res://001_basic_tileset.png" id="1_2urvg"]
+[ext_resource type="Texture2D" uid="uid://bhvj46387fcu4" path="res://tileset_jess.png" id="2_ej02t"]
+[ext_resource type="Texture2D" uid="uid://dvr3gn0uk0qi1" path="res://001_basic_tileset_colored.png" id="3_14fb3"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sasra"]
+texture = ExtResource("1_2urvg")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_coq8p"]
+texture = ExtResource("2_ej02t")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2nij2"]
+texture = ExtResource("3_14fb3")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[resource]
+sources/1 = SubResource("TileSetAtlasSource_sasra")
+sources/2 = SubResource("TileSetAtlasSource_coq8p")
+sources/4 = SubResource("TileSetAtlasSource_2nij2")
